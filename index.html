@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Najwa Eka Putriningsih — Portofolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        // Layout desktop dipakai di semua ukuran layar (mobile ikut tampil horizontal seperti web)
+        screens: { sm: "0px", md: "0px", lg: "0px", xl: "1280px" },
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              serif: ["Fraunces", "serif"],
+            },
+            colors: {
+              accent: { DEFAULT: "#2f5d50", soft: "#e3ece8", light: "#7fbfa8" },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <style>
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: all 0.7s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+      }
+      html {
+        scroll-padding-top: 80px;
+      }
+      /* Mobile: skala proporsional agar tampilan tetap seperti versi web */
+      @media (max-width: 1100px) {
+        html {
+          font-size: clamp(8.5px, 1.46vw, 16px);
+        }
+      }
+      /* ===== Background dekoratif ===== */
+      .bg-deco {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .bg-deco .grid-dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(47, 93, 80, 0.28) 1.2px,
+          transparent 1px
+        );
+        background-size: 26px 26px;
+        -webkit-mask-image: radial-gradient(
+          ellipse at 50% 30%,
+          #000 30%,
+          transparent 80%
+        );
+        mask-image: radial-gradient(
+          ellipse at 50% 30%,
+          #000 30%,
+          transparent 80%
+        );
+      }
+      .dark .bg-deco .grid-dots {
+        background-image: radial-gradient(
+          rgba(127, 191, 168, 0.14) 1px,
+          transparent 1px
+        );
+      }
+      .bg-deco .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.75;
+        animation: float 18s ease-in-out infinite;
+      }
+      .dark .bg-deco .blob {
+        opacity: 0.28;
+      }
+      .b1 {
+        width: max(42vw, 320px);
+        height: max(42vw, 320px);
+        background: #7fbfa8;
+        top: -12vw;
+        left: -10vw;
+      }
+      .b2 {
+        width: max(34vw, 260px);
+        height: max(34vw, 260px);
+        background: #f2c38b;
+        top: 35%;
+        right: -10vw;
+        animation-delay: -6s !important;
+      }
+      .b3 {
+        width: max(30vw, 240px);
+        height: max(30vw, 240px);
+        background: #a9c7e8;
+        bottom: -10vw;
+        left: 25%;
+        animation-delay: -12s !important;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(4vw, 3vw) scale(1.08);
+        }
+        66% {
+          transform: translate(-3vw, 2vw) scale(0.95);
+        }
+      }
+      .filter-btn.active {
+        background: #2f5d50;
+        color: #fff;
+        border-color: #2f5d50;
+      }
+      .dark .filter-btn.active {
+        background: #7fbfa8;
+        color: #0c0a09;
+        border-color: #7fbfa8;
+      }
+      article.hide,
+      article.page-hide {
+        display: none;
+      }
+      .page-btn.active {
+        background: #2f5d50;
+        color: #fff;
+        border-color: #2f5d50;
+      }
+      .dark .page-btn.active {
+        background: #7fbfa8;
+        color: #0c0a09;
+        border-color: #7fbfa8;
+      }
+      /* Marquee tools */
+      .marquee-row {
+        overflow: hidden;
+        padding: 0.25rem 0;
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 8%,
+          #000 92%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 8%,
+          #000 92%,
+          transparent
+        );
+      }
+      .marquee-track {
+        display: flex;
+        gap: 1rem;
+        width: max-content;
+        animation: marquee 32s linear infinite;
+      }
+      .marquee-track.reverse {
+        animation-direction: reverse;
+      }
+      .marquee-row:hover .marquee-track {
+        animation-play-state: paused;
+      }
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee-track {
+          animation: none;
+        }
+      }
+      /* Navbar mobile: tombol 3 bar */
+      #menuToggle {
+        display: none;
+      }
+      @media (max-width: 767px) {
+        #menuToggle {
+          display: grid;
+        }
+        #navLinks {
+          display: none !important;
+        }
+        #navLinks.open {
+          display: flex !important;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.25rem;
+          position: absolute;
+          top: 4rem;
+          left: 0;
+          right: 0;
+          padding: 1rem 1.5rem 1.5rem;
+          background: rgba(250, 250, 249, 0.97);
+          backdrop-filter: blur(8px);
+          border-bottom: 1px solid #e7e5e4;
+          font-size: 1.05rem;
+        }
+        .dark #navLinks.open {
+          background: rgba(12, 10, 9, 0.97);
+          border-color: #292524;
+        }
+        #navLinks.open a {
+          padding: 0.55rem 0;
+          border-bottom: 1px solid rgba(120, 113, 108, 0.15);
+        }
+        #navLinks.open a:last-child {
+          text-align: center;
+          margin-top: 0.6rem;
+          border: 0;
+          padding: 0.6rem;
+        }
+      }
+      #navLinks {
+        scrollbar-width: none;
+      }
+      #navLinks::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased transition-colors"
+  >
+    <div class="bg-deco" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <div class="grid-dots"></div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <header id="nav" class="fixed inset-x-0 top-0 z-50 transition">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center gap-4">
+        <a href="#home" class="font-serif text-2xl mr-auto"
+          >NA<span class="text-accent dark:text-accent-light">.</span></a
+        >
+        <nav
+          id="navLinks"
+          class="hidden md:flex items-center gap-7 overflow-x-auto whitespace-nowrap text-sm text-stone-500 dark:text-stone-400 max-md:[&.open]:flex max-md:[&.open]:flex-col max-md:[&.open]:absolute max-md:[&.open]:top-16 max-md:[&.open]:inset-x-0 max-md:[&.open]:bg-stone-50 max-md:[&.open]:dark:bg-stone-950 max-md:[&.open]:p-6 max-md:[&.open]:border-b max-md:[&.open]:border-stone-200 max-md:[&.open]:dark:border-stone-800"
+        >
+          <a
+            href="#home"
+            class="nav-link hover:text-stone-900 dark:hover:text-white"
+            >Home</a
+          >
+          <a
+            href="#tentang"
+            class="nav-link hover:text-stone-900 dark:hover:text-white"
+            >About</a
+          >
+          <a
+            href="#pendidikan"
+            class="nav-link hover:text-stone-900 dark:hover:text-white"
+            >Education</a
+          >
+          <a
+            href="#techstack"
+            class="nav-link hover:text-stone-900 dark:hover:text-white"
+            >Tech Stack</a
+          >
+          <a
+            href="#proyek"
+            class="nav-link hover:text-stone-900 dark:hover:text-white"
+            >Projects</a
+          >
+          <a
+            href="#keahlian"
+            class="nav-link hover:text-stone-900 dark:hover:text-white"
+            >Skills</a
+          >
+          <a
+            href="#kontak"
+            class="px-4 py-2 rounded-full bg-accent text-white dark:bg-accent-light dark:text-stone-950"
+            >Contact</a
+          >
+        </nav>
+        <button
+          id="themeToggle"
+          class="w-9 h-9 grid place-items-center rounded-full border border-stone-200 dark:border-stone-700"
+          aria-label="Ganti tema"
+        >
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i
+          ><i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button
+          id="menuToggle"
+          class="w-9 h-9 grid place-items-center rounded-full border border-stone-200 dark:border-stone-700"
+          aria-label="Menu"
+        >
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section id="home" class="min-h-screen flex items-center pt-24 pb-16">
+        <div
+          class="max-w-6xl mx-auto px-6 grid md:grid-cols-[1.4fr_1fr] gap-12 items-center"
+        >
+          <div class="reveal">
+            <span
+              class="inline-flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light mb-6"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-current animate-pulse"
+              ></span>
+              Open for Immersion Program | Informatics Student.
+            </span>
+            <h1
+              class="font-serif text-4xl md:text-6xl leading-tight min-h-[1.2em]"
+            >
+              Najwa Eka Putriningsih
+            </h1>
+            <p
+              class="mt-3 font-semibold text-accent dark:text-accent-light flex items-center gap-2"
+            >
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i> S1
+              Informatika · Universitas Pignatelli Triputra
+            </p>
+            <p
+              class="mt-4 text-lg text-stone-500 dark:text-stone-400 max-w-lg min-h-[3em]"
+            >
+              Mahasiswa Informatika yang fokus di pengembangan web dan aplikasi
+              mobile. Senang mengerjakan tampilan yang rapi, sekaligus sisi API
+              dan databasenya.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#proyek"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white dark:bg-accent-light dark:text-stone-950 hover:-translate-y-0.5 transition"
+                >View Projects <i data-lucide="arrow-right" class="w-4 h-4"></i
+              ></a>
+              <!-- Ganti ID_DOKUMEN dengan ID dari link Google Docs CV Anda -->
+              <a
+                href="https://docs.google.com/document/d/17hK55YzszPuW9ZMey5eJkX5VQZENu4fI/edit?usp=sharing&ouid=102886933118237746798&rtpof=true&sd=true"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-stone-300 dark:border-stone-700 hover:-translate-y-0.5 transition"
+                ><i data-lucide="download" class="w-4 h-4"></i> Download CV</a
+              >
+            </div>
+            <div class="mt-8 flex gap-4 text-stone-400">
+              <a href="https://github.com/najwaekaputriningsih" aria-label="GitHub" class="hover:text-accent"
+                ><i data-lucide="github"></i
+              ></a>
+              <a href="https://www.linkedin.com/in/najwa-eka-putriningsih-73911a389/" aria-label="LinkedIn" class="hover:text-accent"
+                ><i data-lucide="linkedin"></i
+              ></a>
+              <a
+                href="mailto:najwaekap042@gmail.com"
+                aria-label="Email"
+                class="hover:text-accent"
+                ><i data-lucide="mail"></i
+              ></a>
+            </div>
+          </div>
+          <div class="reveal max-md:order-first max-md:max-w-xs">
+            <!-- Taruh foto di assets/foto.jpg -->
+            <div
+              class="aspect-[4/5] rounded-3xl overflow-hidden bg-stone-200 dark:bg-stone-800 shadow-xl grid place-items-center"
+            >
+              <img
+                src="assets/foto.jpg"
+                alt="Foto"
+                class="col-start-1 row-start-1 z-10 w-full h-full object-cover"
+                onerror="this.remove()"
+              />
+              <i
+                data-lucide="user"
+                class="w-16 h-16 text-stone-400 col-start-1 row-start-1"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TENTANG ================= -->
+      <section id="tentang" class="py-24">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal flex items-baseline gap-4 mb-12">
+            <span
+              class="text-sm font-semibold text-accent dark:text-accent-light"
+              >01</span
+            >
+            <h2 class="font-serif text-3xl md:text-4xl">About Me</h2>
+          </div>
+          <div class="grid md:grid-cols-[1.6fr_1fr] gap-10">
+            <div class="reveal space-y-4 text-stone-600 dark:text-stone-400">
+              <p class="min-h-[1.5em]">
+                Saya Najwa, mahasiswa S1 Informatika di Universitas Pignatelli
+                Triputra angkatan 2024. Ketertarikan saya ke pemrograman dimulai
+                di SMK jurusan Rekayasa Perangkat Lunak, dan sejak itu saya
+                paling sering berkutat dengan HTML, CSS, PHP, dan MySQL.
+              </p>
+              <p class="min-h-[1.5em]">
+                Sekarang peminatan saya di web dan mobile. Proyek yang pernah
+                saya kerjakan antara lain situs bisnis karpet tenun tangan,
+                sistem informasi studio rekaman, dan aplikasi mobile dengan
+                Ionic. Di luar coding, saya juga suka mengulik desain dan
+                branding, karena tampilan sama pentingnya dengan fungsi.
+              </p>
+            </div>
+            <div class="reveal grid gap-4">
+              <!-- Ganti ikon: lihat lucide.dev/icons -->
+              <div
+                class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800"
+              >
+                <i
+                  data-lucide="folder-kanban"
+                  class="w-8 h-8 text-accent dark:text-accent-light"
+                ></i>
+                <div>
+                  <strong class="block font-serif text-2xl min-h-[1.2em]"
+                    >9</strong
+                  ><span class="text-sm text-stone-500"
+                    >Proyek di portofolio ini</span
+                  >
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800"
+              >
+                <i
+                  data-lucide="smartphone"
+                  class="w-8 h-8 text-accent dark:text-accent-light"
+                ></i>
+                <div>
+                  <strong class="block font-serif text-2xl min-h-[1.2em]"
+                    >Web &amp; Mobile</strong
+                  ><span class="text-sm text-stone-500">Peminatan</span>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800"
+              >
+                <i
+                  data-lucide="calendar-days"
+                  class="w-8 h-8 text-accent dark:text-accent-light"
+                ></i>
+                <div>
+                  <strong class="block font-serif text-2xl min-h-[1.2em]"
+                    >2024</strong
+                  ><span class="text-sm text-stone-500"
+                    >Angkatan S1 Informatika</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PENDIDIKAN ================= -->
+      <section
+        id="pendidikan"
+        class="py-24 bg-stone-100/60 dark:bg-stone-900/40 backdrop-blur-[2px]"
+      >
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal flex items-baseline gap-4 mb-12">
+            <span
+              class="text-sm font-semibold text-accent dark:text-accent-light"
+              >02</span
+            >
+            <h2 class="font-serif text-3xl md:text-4xl">Education</h2>
+          </div>
+          <div class="grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
+            <div
+              class="border-l-2 border-stone-200 dark:border-stone-800 pl-8 space-y-10"
+            >
+              <!-- Salin blok di bawah untuk menambah entri -->
+              <div class="reveal relative">
+                <span
+                  class="absolute -left-[45px] top-0 w-8 h-8 rounded-full bg-accent text-white dark:bg-accent-light dark:text-stone-950 grid place-items-center"
+                  ><i data-lucide="school" class="w-4 h-4"></i
+                ></span>
+                <span
+                  class="text-sm font-semibold text-accent dark:text-accent-light"
+                  >2024 - Sekarang</span
+                >
+                <h3 class="text-lg font-semibold min-h-[1.4em]">
+                  Universitas Pignatelli Triputra
+                </h3>
+                <p class="text-stone-500">S1 Informatika</p>
+                <p class="mt-2 text-stone-600 dark:text-stone-400">
+                  Peminatan mobile dan web framework.
+                </p>
+              </div>
+              <div class="reveal relative">
+                <span
+                  class="absolute -left-[45px] top-0 w-8 h-8 rounded-full bg-accent text-white dark:bg-accent-light dark:text-stone-950 grid place-items-center"
+                  ><i data-lucide="book-open" class="w-4 h-4"></i
+                ></span>
+                <span
+                  class="text-sm font-semibold text-accent dark:text-accent-light"
+                  >2021 - 2024</span
+                >
+                <h3 class="text-lg font-semibold min-h-[1.4em]">
+                  SMK Negeri 2 Surakarta
+                </h3>
+                <p class="text-stone-500">Rekayasa Perangkat Lunak (RPL)</p>
+              </div>
+            </div>
+            <div class="reveal relative">
+              <!-- Mau pakai foto sendiri? Taruh di assets/education.jpg, otomatis menggantikan ilustrasi -->
+              <div
+                class="relative aspect-[5/4] rounded-3xl overflow-hidden bg-accent-soft/80 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 grid"
+              >
+                <img
+                  src="assets/education.jpg"
+                  alt="Foto pendidikan"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover"
+                  onerror="this.remove()"
+                />
+                <svg
+                  class="col-start-1 row-start-1 w-full h-full"
+                  viewBox="0 0 500 400"
+                  role="img"
+                  aria-label="Ilustrasi pendidikan"
+                >
+                  <circle
+                    cx="250"
+                    cy="215"
+                    r="150"
+                    fill="#7fbfa8"
+                    opacity=".25"
+                  />
+                  <circle cx="420" cy="80" r="28" fill="#f2c38b" opacity=".8" />
+                  <circle cx="70" cy="110" r="14" fill="#a9c7e8" />
+                  <!-- buku bertumpuk -->
+                  <rect
+                    x="95"
+                    y="300"
+                    width="230"
+                    height="34"
+                    rx="6"
+                    fill="#2f5d50"
+                  />
+                  <rect
+                    x="105"
+                    y="306"
+                    width="210"
+                    height="6"
+                    rx="3"
+                    fill="#e3ece8"
+                    opacity=".6"
+                  />
+                  <rect
+                    x="115"
+                    y="266"
+                    width="200"
+                    height="34"
+                    rx="6"
+                    fill="#f2c38b"
+                  />
+                  <rect
+                    x="125"
+                    y="272"
+                    width="180"
+                    height="6"
+                    rx="3"
+                    fill="#fff"
+                    opacity=".6"
+                  />
+                  <rect
+                    x="100"
+                    y="232"
+                    width="215"
+                    height="34"
+                    rx="6"
+                    fill="#a9c7e8"
+                  />
+                  <rect
+                    x="110"
+                    y="238"
+                    width="195"
+                    height="6"
+                    rx="3"
+                    fill="#fff"
+                    opacity=".6"
+                  />
+                  <!-- toga -->
+                  <polygon
+                    points="207,160 300,128 393,160 300,192"
+                    fill="#1c1917"
+                  />
+                  <path
+                    d="M248 176v34c0 14 104 14 104 0v-34l-52 18z"
+                    fill="#292524"
+                  />
+                  <path d="M393 160v46" stroke="#f2c38b" stroke-width="4" />
+                  <circle cx="393" cy="210" r="7" fill="#f2c38b" />
+                  <!-- laptop -->
+                  <rect
+                    x="330"
+                    y="246"
+                    width="110"
+                    height="72"
+                    rx="8"
+                    fill="#1c1917"
+                  />
+                  <rect
+                    x="338"
+                    y="254"
+                    width="94"
+                    height="56"
+                    rx="4"
+                    fill="#e3ece8"
+                  />
+                  <text
+                    x="350"
+                    y="278"
+                    font-family="monospace"
+                    font-size="13"
+                    fill="#2f5d50"
+                  >
+                    &lt;/&gt;
+                  </text>
+                  <rect
+                    x="350"
+                    y="288"
+                    width="60"
+                    height="5"
+                    rx="2"
+                    fill="#7fbfa8"
+                  />
+                  <rect
+                    x="350"
+                    y="297"
+                    width="40"
+                    height="5"
+                    rx="2"
+                    fill="#f2c38b"
+                  />
+                  <path d="M318 318h134l-10 16H328z" fill="#44403c" />
+                  <!-- bintang -->
+                  <path
+                    d="M120 70l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z"
+                    fill="#f2c38b"
+                  />
+                  <path
+                    d="M450 330l4 9 10 1-8 6 3 10-9-5-9 5 3-10-8-6 10-1z"
+                    fill="#7fbfa8"
+                  />
+                </svg>
+              </div>
+              <div
+                class="absolute -bottom-4 -left-4 px-4 py-2 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-lg text-sm font-semibold flex items-center gap-2"
+              >
+                <i
+                  data-lucide="graduation-cap"
+                  class="w-4 h-4 text-accent dark:text-accent-light"
+                ></i>
+                Keep Learning
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TECH STACK ================= -->
+      <section id="techstack" class="py-24">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal flex items-baseline gap-4 mb-12">
+            <span
+              class="text-sm font-semibold text-accent dark:text-accent-light"
+              >03</span
+            >
+            <h2 class="font-serif text-3xl md:text-4xl">Tech Stack</h2>
+          </div>
+          <div
+            class="reveal grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4"
+          >
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #e34f26"
+                role="img"
+                aria-label="HTML"
+              >
+                <path
+                  d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >HTML</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #663399"
+                role="img"
+                aria-label="CSS"
+              >
+                <path
+                  d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >CSS</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #f7df1e"
+                role="img"
+                aria-label="JavaScript"
+              >
+                <path
+                  d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >JavaScript</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #06b6d4"
+                role="img"
+                aria-label="Tailwind CSS"
+              >
+                <path
+                  d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >Tailwind CSS</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #777bb4"
+                role="img"
+                aria-label="PHP"
+              >
+                <path
+                  d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174H11.46l-.704 3.625H9.388l1.23-6.327h1.367l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.389zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551c-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zM17.766 10.207h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >PHP</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #ff2d20"
+                role="img"
+                aria-label="Laravel"
+              >
+                <path
+                  d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >Laravel</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #5fa04e"
+                role="img"
+                aria-label="Node.js"
+              >
+                <path
+                  d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >Node.js</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                class="text-stone-900 dark:text-stone-100"
+                role="img"
+                aria-label="Express"
+              >
+                <path
+                  d="M12.262 16.666h1.146l6.975-9.325H19.22zm9.778 1.441v.004l-4.334-5.706-.557.74 4.873 6.682H.945V4.173h9.505l5.026 6.7.574-.772-4.374-5.928h.003l-.719-.945H0v17.544h24zM10.917 8.705a3.8 3.8 0 0 0-1.292-1.183q-.796-.45-1.916-.45c-.746 0-1.37.14-1.906.424a3.76 3.76 0 0 0-1.31 1.12 4.9 4.9 0 0 0-.75 1.581 7.17 7.17 0 0 0 0 3.696c.148.567.402 1.101.75 1.573a3.5 3.5 0 0 0 1.31 1.066q.803.39 1.906.389 1.77 0 2.739-.868.966-.867 1.328-2.457h-1.139q-.271 1.084-.977 1.734-.704.651-1.952.65-.812 0-1.392-.342a3.1 3.1 0 0 1-.957-.869 3.5 3.5 0 0 1-.551-1.182 5 5 0 0 1-.17-1.133 9 9 0 0 0-.015-.286 4.5 4.5 0 0 1 .015-.829c.047-.418.147-.83.296-1.223A3.7 3.7 0 0 1 5.54 9.05a2.9 2.9 0 0 1 .922-.742q.541-.28 1.246-.28c.47 0 .869.093 1.23.28q.541.281.922.742.379.461.587 1.057t.225 1.246H5.625l.004.957h6.182a7.3 7.3 0 0 0-.18-1.924 4.9 4.9 0 0 0-.715-1.68z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >Express</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #4479a1"
+                role="img"
+                aria-label="MySQL"
+              >
+                <path
+                  d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >MySQL</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #3776ab"
+                role="img"
+                aria-label="Python"
+              >
+                <path
+                  d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >Python</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-dashed border-stone-300 dark:border-stone-600 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #61dafb"
+                role="img"
+                aria-label="React"
+              >
+                <path
+                  d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >React · sedang dipelajari</span
+              >
+            </div>
+            <div
+              tabindex="0"
+              class="group relative h-24 grid place-items-center rounded-2xl bg-white dark:bg-stone-900 border border-dashed border-stone-300 dark:border-stone-600 hover:-translate-y-1 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-10 h-10"
+                fill="currentColor"
+                style="color: #3880ff"
+                role="img"
+                aria-label="Ionic"
+              >
+                <path
+                  d="M22.922 7.027l-.103-.23-.169.188c-.408.464-.928.82-1.505 1.036l-.159.061.066.155a9.745 9.745 0 0 1 .75 3.759c0 5.405-4.397 9.806-9.806 9.806-5.409 0-9.802-4.397-9.802-9.802 0-5.405 4.402-9.806 9.806-9.806 1.467 0 2.883.319 4.2.947l.155.075.066-.155a3.767 3.767 0 0 1 1.106-1.453l.197-.159-.225-.117A11.905 11.905 0 0 0 12.001.001c-6.619 0-12 5.381-12 12s5.381 12 12 12 12-5.381 12-12c0-1.73-.361-3.403-1.078-4.973zM12 6.53A5.476 5.476 0 0 0 6.53 12 5.476 5.476 0 0 0 12 17.47 5.476 5.476 0 0 0 17.47 12 5.479 5.479 0 0 0 12 6.53zm10.345-2.007a2.494 2.494 0 1 1-4.988 0 2.494 2.494 0 0 1 4.988 0z"
+                /></svg
+              ><span
+                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition pointer-events-none z-10"
+                >Ionic · sedang dipelajari</span
+              >
+            </div>
+          </div>
+          <p class="reveal mt-6 text-sm text-stone-500 flex items-center gap-2">
+            <span
+              class="w-5 h-5 rounded-md border border-dashed border-stone-400"
+            ></span>
+            Garis putus-putus: sedang dipelajari
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= QUICK FACTS ================= -->
+      <section
+        id="quickfacts"
+        class="py-24 bg-stone-100/60 dark:bg-stone-900/40 backdrop-blur-[2px]"
+      >
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal flex items-baseline gap-4 mb-12">
+            <span
+              class="text-sm font-semibold text-accent dark:text-accent-light"
+              >04</span
+            >
+            <h2 class="font-serif text-3xl md:text-4xl">Quick Facts</h2>
+          </div>
+          <dl class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div
+              class="p-6 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex items-start gap-4"
+            >
+              <span
+                class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light"
+                ><i data-lucide="map-pin" class="w-5 h-5"></i
+              ></span>
+              <div>
+                <dt class="text-sm text-stone-500">Lokasi</dt>
+                <dd class="font-medium">Indonesia</dd>
+              </div>
+            </div>
+            <div
+              class="p-6 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex items-start gap-4"
+            >
+              <span
+                class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light"
+                ><i data-lucide="briefcase" class="w-5 h-5"></i
+              ></span>
+              <div>
+                <dt class="text-sm text-stone-500">Ketersediaan</dt>
+                <dd class="font-medium">
+                  Open to internship & immersion program
+                </dd>
+              </div>
+            </div>
+            <div
+              class="p-6 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex items-start gap-4"
+            >
+              <span
+                class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light"
+                ><i data-lucide="graduation-cap" class="w-5 h-5"></i
+              ></span>
+              <div>
+                <dt class="text-sm text-stone-500">Status</dt>
+                <dd class="font-medium">Mahasiswa S1 Informatika</dd>
+              </div>
+            </div>
+            <div
+              class="p-6 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex items-start gap-4"
+            >
+              <span
+                class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light"
+                ><i data-lucide="code-2" class="w-5 h-5"></i
+              ></span>
+              <div>
+                <dt class="text-sm text-stone-500">Fokus</dt>
+                <dd class="font-medium">Web & mobile development</dd>
+              </div>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ================= PROYEK ================= -->
+      <section id="proyek" class="py-24">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal flex items-baseline gap-4 mb-12">
+            <span
+              class="text-sm font-semibold text-accent dark:text-accent-light"
+              >05</span
+            >
+            <h2 class="font-serif text-3xl md:text-4xl">Projects</h2>
+          </div>
+          <!--
+          Tiap kartu:
+          - Gambar: assets/projects/proyek-N.jpg (screenshot proyek). Kalau belum ada, otomatis tampil ikon.
+          - Ikon fallback: ganti data-lucide sesuai jenis proyek (smartphone, globe, database, brain, gamepad-2, shopping-cart, dll. — lucide.dev/icons)
+          - Salin <article> untuk menambah proyek.
+        -->
+          <div
+            class="reveal flex flex-wrap gap-2 mb-8 text-sm"
+            id="projectFilter"
+          >
+            <button
+              data-filter="all"
+              class="filter-btn px-4 py-2 rounded-full border border-stone-300 dark:border-stone-700 hover:border-accent transition"
+            >
+              All</button
+            ><button
+              data-filter="web"
+              class="filter-btn px-4 py-2 rounded-full border border-stone-300 dark:border-stone-700 hover:border-accent transition"
+            >
+              Web</button
+            ><button
+              data-filter="mobile"
+              class="filter-btn px-4 py-2 rounded-full border border-stone-300 dark:border-stone-700 hover:border-accent transition"
+            >
+              Mobile</button
+            ><button
+              data-filter="data"
+              class="filter-btn px-4 py-2 rounded-full border border-stone-300 dark:border-stone-700 hover:border-accent transition"
+            >
+              Data &amp; Analytics</button
+            ><button
+              data-filter="school"
+              class="filter-btn px-4 py-2 rounded-full border border-stone-300 dark:border-stone-700 hover:border-accent transition"
+            >
+              School Project
+            </button>
+          </div>
+          <div id="projectGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- PROJECT 01 -->
+            <article
+              data-cat="web"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-1.png"
+                  alt="Tampilan Solo Handmade Carpet"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="globe"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Web · Bytesfest 2026</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">Solo Handmade Carpet</h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Situs untuk bisnis karpet tenun tangan berbahan alami dan daur
+                  ulang, dibuat untuk kompetisi web Bytesfest 2026.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Web</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Figma</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Vercel</span
+                  >
+                </div>
+                <div
+                  class="mt-5 flex gap-5 text-sm font-medium text-accent dark:text-accent-light"
+                >
+                  <a
+                    href="https://solo-handmade-carpet.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 hover:underline"
+                    ><i data-lucide="external-link" class="w-4 h-4"></i> Demo</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 02 -->
+            <article
+              data-cat="web"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-2.jpg"
+                  alt="Tampilan Studio Rekaman Tungku"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="mic"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Web App · Capstone</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">
+                  Studio Rekaman Tungku
+                </h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Sistem informasi manajemen operasional untuk studio rekaman:
+                  booking sesi, inventaris alat, dan pencatatan keuangan.
+                  Dikerjakan tim empat orang bersama mitra.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >React</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Laravel</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >MySQL</span
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 03 -->
+            <article
+              data-cat="mobile"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-3.png"
+                  alt="Tampilan Mobile Wellbeing"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="smartphone"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Mobile App · Tugas Kuliah</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">Mobile Wellbeing</h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Aplikasi mobile yang terhubung ke API, dengan ganti foto
+                  profil lewat kamera atau galeri (lengkap dengan popup izin)
+                  dan dukungan tombol back.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Ionic React</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Laravel API</span
+                  >
+                </div>
+                <div
+                  class="mt-5 flex gap-5 text-sm font-medium text-accent dark:text-accent-light"
+                >
+                  <a
+                    href="https://github.com/najwaekaputriningsih/Mobile_Wellbeing"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 hover:underline"
+                    ><i data-lucide="github" class="w-4 h-4"></i> GitHub</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 04 -->
+            <article
+              data-cat="web"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-4.jpg"
+                  alt="Tampilan GrowPath"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="sprout"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Web App · Proyek Tim</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">GrowPath</h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Sistem berbasis web untuk memantau motivasi dan progres
+                  belajar siswa di sebuah sekolah menengah. Dikerjakan tim 15
+                  orang dengan metode Scrum.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Scrum</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Dokumentasi proyek</span
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 05 -->
+            <article
+              data-cat="school"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-5.jpg"
+                  alt="Tampilan Aplikasi Kasir"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="shopping-cart"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Tugas Akhir SMK</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">Aplikasi Kasir</h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Aplikasi kasir untuk mencatat transaksi penjualan, dibuat
+                  sebagai tugas akhir di SMK Negeri 2 Surakarta jurusan RPL.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Kotlin</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Android Studio</span
+                  >
+                </div>
+                <div class="mt-5 flex gap-5 text-sm font-medium text-accent dark:text-accent-light">
+                  <a
+                    href="https://github.com/najwaekaputriningsih/Aplikasi_Kasir_TA"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 hover:underline"
+                    ><i data-lucide="github" class="w-4 h-4"></i> GitHub</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 06 -->
+            <article
+              data-cat="web"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-6.jpg"
+                  alt="Tampilan BREW EXO"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="layers"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Tugas Kuliah</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">BREW EXO</h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Proyek mata kuliah di S1 Informatika.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >HTML</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >CSS</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Bootstrap</span
+                  >
+                </div>
+                <div class="mt-5 flex gap-5 text-sm font-medium text-accent dark:text-accent-light">
+                  <a
+                    href="https://github.com/najwaekaputriningsih/BREW_EXO"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 hover:underline"
+                    ><i data-lucide="github" class="w-4 h-4"></i> GitHub</a
+                  >
+                </div>
+              </div>              
+            </article>
+
+            <!-- PROJECT 07 -->
+            <article
+              data-cat="data"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-7.jpg"
+                  alt="Tampilan NumCalc"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="sigma"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Web App · Metode Numerik</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">
+                  NumCalc — Sistem Metode Numerik Berbasis Flask
+                </h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Aplikasi web untuk menghitung metode numerik secara interaktif
+                  lengkap dengan langkah pengerjaannya: integrasi Simpson 1/3,
+                  interpolasi Lagrange, dan turunan numerik selisih mundur.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Python</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Flask</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >NumPy</span
+                  >
+                </div>                
+                <div class="mt-5 flex gap-5 text-sm font-medium text-accent dark:text-accent-light">
+                  <a
+                    href="https://github.com/PetraKurniawan/Flask-Metode-numerik"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 hover:underline"
+                    ><i data-lucide="github" class="w-4 h-4"></i> GitHub</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 08 -->
+            <article
+              data-cat="data"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-8.jpg"
+                  alt="Tampilan StatistikaAnalis"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="bar-chart-3"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Web App · Statistika</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">
+                  StatistikaAnalis — Simple Statistic
+                </h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Alat bantu analisis statistika sederhana untuk mengolah data
+                  dan menampilkan hasil perhitungan statistik dasar.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Statistika</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >Analisis Data</span
+                  >
+                </div>
+                <div
+                  class="mt-5 flex gap-5 text-sm font-medium text-accent dark:text-accent-light"
+                >
+                  <a
+                    href="https://github.com/SatriaPK/StatistikaAnalis_SimpleStatistic"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 hover:underline"
+                    ><i data-lucide="github" class="w-4 h-4"></i> GitHub</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 09 -->
+            <article
+              data-cat="school"
+              class="reveal group rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:-translate-y-1.5 hover:shadow-xl transition"
+            >
+              <div
+                class="aspect-[16/10] bg-accent-soft dark:bg-stone-800 grid place-items-center overflow-hidden"
+              >
+                <img
+                  src="assets/projects/proyek-9.jpg"
+                  alt="Tampilan Tempat Wisata Solo"
+                  class="col-start-1 row-start-1 z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.remove()"
+                />
+                <i
+                  data-lucide="map-pin"
+                  class="col-start-1 row-start-1 w-12 h-12 text-accent/60 dark:text-accent-light/60"
+                ></i>
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wide text-accent dark:text-accent-light"
+                  >Tugas Akhir SMK</span
+                >
+                <h3 class="mt-1 text-lg font-semibold">Tempat Wisata Solo</h3>
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Situs informasi tempat wisata di Kota Solo, dibuat sebagai
+                  tugas akhir di SMK Negeri 2 Surakarta jurusan RPL.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >HTML</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >CSS</span
+                  ><span
+                    class="px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800"
+                    >PHP</span
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+          <!-- Paginasi: dibuat otomatis oleh js/script.js (atur PER_PAGE di sana) -->
+          <nav
+            id="projectPager"
+            aria-label="Halaman proyek"
+            class="flex flex-wrap justify-center items-center gap-2 mt-10 text-sm"
+          ></nav>
+        </div>
+      </section>
+
+      <!-- ================= KEAHLIAN ================= -->
+      <section
+        id="keahlian"
+        class="py-24 bg-stone-100/60 dark:bg-stone-900/40 backdrop-blur-[2px]"
+      >
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal flex items-baseline gap-4 mb-12">
+            <span
+              class="text-sm font-semibold text-accent dark:text-accent-light"
+              >06</span
+            >
+            <h2 class="font-serif text-3xl md:text-4xl">Skills</h2>
+          </div>
+          <div class="grid gap-12">
+            <div class="reveal">
+              <h3 class="font-serif text-2xl mb-4">Hard Skills</h3>
+              <ul
+                class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-2 -mx-4"
+              >
+                <li
+                  class="group flex gap-4 p-4 rounded-2xl hover:bg-white dark:hover:bg-stone-900 transition"
+                >
+                  <span
+                    class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light group-hover:bg-accent group-hover:text-white dark:group-hover:bg-accent-light dark:group-hover:text-stone-950 transition"
+                    ><i data-lucide="globe" class="w-5 h-5"></i
+                  ></span>
+                  <div>
+                    <h4 class="font-semibold">Pengembangan web</h4>
+                    <p class="text-sm text-stone-500 dark:text-stone-400">
+                      Dari antarmuka sampai API dan database.
+                    </p>
+                  </div>
+                </li>
+                <li
+                  class="group flex gap-4 p-4 rounded-2xl hover:bg-white dark:hover:bg-stone-900 transition"
+                >
+                  <span
+                    class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light group-hover:bg-accent group-hover:text-white dark:group-hover:bg-accent-light dark:group-hover:text-stone-950 transition"
+                    ><i data-lucide="smartphone" class="w-5 h-5"></i
+                  ></span>
+                  <div>
+                    <h4 class="font-semibold">Pengembangan mobile</h4>
+                    <p class="text-sm text-stone-500 dark:text-stone-400">
+                      Aplikasi Ionic React yang terhubung ke API.
+                    </p>
+                  </div>
+                </li>
+                <li
+                  class="group flex gap-4 p-4 rounded-2xl hover:bg-white dark:hover:bg-stone-900 transition"
+                >
+                  <span
+                    class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light group-hover:bg-accent group-hover:text-white dark:group-hover:bg-accent-light dark:group-hover:text-stone-950 transition"
+                    ><i data-lucide="webhook" class="w-5 h-5"></i
+                  ></span>
+                  <div>
+                    <h4 class="font-semibold">REST API</h4>
+                    <p class="text-sm text-stone-500 dark:text-stone-400">
+                      Dibuat dengan Laravel dan Express.
+                    </p>
+                  </div>
+                </li>
+                <li
+                  class="group flex gap-4 p-4 rounded-2xl hover:bg-white dark:hover:bg-stone-900 transition"
+                >
+                  <span
+                    class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light group-hover:bg-accent group-hover:text-white dark:group-hover:bg-accent-light dark:group-hover:text-stone-950 transition"
+                    ><i data-lucide="database" class="w-5 h-5"></i
+                  ></span>
+                  <div>
+                    <h4 class="font-semibold">Perancangan basis data</h4>
+                    <p class="text-sm text-stone-500 dark:text-stone-400">
+                      ERD dan MySQL untuk data yang rapi.
+                    </p>
+                  </div>
+                </li>
+                <li
+                  class="group flex gap-4 p-4 rounded-2xl hover:bg-white dark:hover:bg-stone-900 transition"
+                >
+                  <span
+                    class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light group-hover:bg-accent group-hover:text-white dark:group-hover:bg-accent-light dark:group-hover:text-stone-950 transition"
+                    ><i data-lucide="mouse-pointer-click" class="w-5 h-5"></i
+                  ></span>
+                  <div>
+                    <h4 class="font-semibold">Evaluasi UI/UX</h4>
+                    <p class="text-sm text-stone-500 dark:text-stone-400">
+                      Cognitive walkthrough untuk menemukan kendala pengguna.
+                    </p>
+                  </div>
+                </li>
+                <li
+                  class="group flex gap-4 p-4 rounded-2xl hover:bg-white dark:hover:bg-stone-900 transition"
+                >
+                  <span
+                    class="w-11 h-11 shrink-0 rounded-xl grid place-items-center bg-accent-soft text-accent dark:bg-stone-800 dark:text-accent-light group-hover:bg-accent group-hover:text-white dark:group-hover:bg-accent-light dark:group-hover:text-stone-950 transition"
+                    ><i data-lucide="file-text" class="w-5 h-5"></i
+                  ></span>
+                  <div>
+                    <h4 class="font-semibold">Dokumentasi perangkat lunak</h4>
+                    <p class="text-sm text-stone-500 dark:text-stone-400">
+                      SPMP, SRS, dan SDD sesuai standar kuliah.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="reveal mt-16">
+            <h3 class="font-serif text-2xl mb-6">Tools</h3>
+            <!--
+            TOOLS: cukup tulis SEKALI di sini. Baris 1 & 2 serta animasinya dibuat otomatis oleh js/script.js.
+            Tambah tool = salin satu blok <div tabindex="0" ...>...</div>, ganti logo (svg), warna (style color), dan nama.
+          -->
+            <div id="toolsList" class="hidden">
+              <div
+                tabindex="0"
+                class="group relative h-20 w-44 shrink-0 flex items-center justify-center gap-3 px-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-8 h-8 shrink-0"
+                  fill="currentColor"
+                  style="color: #f24e1e"
+                  role="img"
+                  aria-label="Figma"
+                >
+                  <path
+                    d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"
+                  /></svg
+                ><span class="text-sm font-medium whitespace-nowrap"
+                  >Figma</span
+                >
+              </div>
+              <div
+                tabindex="0"
+                class="group relative h-20 w-44 shrink-0 flex items-center justify-center gap-3 px-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-8 h-8 shrink-0"
+                  fill="currentColor"
+                  style="color: #ff6c37"
+                  role="img"
+                  aria-label="Postman"
+                >
+                  <path
+                    d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"
+                  /></svg
+                ><span class="text-sm font-medium whitespace-nowrap"
+                  >Postman</span
+                >
+              </div>
+              <div
+                tabindex="0"
+                class="group relative h-20 w-44 shrink-0 flex items-center justify-center gap-3 px-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-8 h-8 shrink-0"
+                  fill="currentColor"
+                  style="color: #fb7a24"
+                  role="img"
+                  aria-label="XAMPP"
+                >
+                  <path
+                    d="M16.792,11.923c0.113,0.043,0.226,0.079,0.334,0.128c0.45,0.203,0.715,0.553,0.748,1.044 c0.041,0.634,0.044,1.271,0.002,1.905c-0.049,0.732-0.725,1.292-1.483,1.271c-0.735-0.021-1.369-0.62-1.397-1.341 c-0.017-0.441-0.003-0.884-0.006-1.326c-0.001-0.239-0.003-0.242-0.245-0.243c-1.363-0.001-2.726,0.008-4.089-0.003 c-0.888-0.007-1.421,0.482-1.471,1.46c-0.019,0.38-0.1,0.727-0.357,1.018c-0.397,0.451-0.898,0.601-1.472,0.466 c-0.554-0.131-0.867-0.522-1.035-1.048c-0.117-0.367-0.056-0.737,0.012-1.094c0.341-1.797,1.366-3.006,3.125-3.555 c0.357-0.112,0.731-0.166,1.105-0.166c0.94,0.001,1.881,0.001,2.821-0.001c0.128,0,0.257-0.012,0.385-0.021 c0.702-0.051,1.166-0.511,1.22-1.352c0.004-0.064,0-0.129,0.001-0.193c0.011-0.788,0.605-1.396,1.393-1.425 c0.787-0.029,1.438,0.527,1.493,1.318c0.076,1.083-0.265,2.046-0.913,2.907C16.903,11.751,16.819,11.816,16.792,11.923z M8.249,10.436c-0.258-0.008-0.571,0.018-0.882-0.035c-0.536-0.09-0.876-0.39-1.02-0.916C6.19,8.912,6.25,8.388,6.698,7.96 C7.154,7.526,7.694,7.4,8.285,7.645c0.52,0.216,0.859,0.731,0.89,1.293C9.2,9.382,9.178,9.828,9.182,10.272 c0.001,0.116-0.043,0.167-0.161,0.165C8.781,10.434,8.542,10.436,8.249,10.436z M21.682,0H2.318C1.102,0,0.116,0.986,0.116,2.202 v19.317c0,1.37,1.111,2.481,2.481,2.481h18.807c1.37,0,2.481-1.111,2.481-2.481V2.202C23.884,0.986,22.898,0,21.682,0z M20.125,12.473c0.519,0.804,0.733,1.69,0.677,2.657c-0.108,1.886-1.413,3.474-3.25,3.916c-2.585,0.623-4.566-0.923-5.233-2.794 c-0.109-0.304-0.16-0.622-0.224-0.985c-0.068,0.414-0.115,0.789-0.264,1.134c-0.697,1.617-1.884,2.603-3.665,2.799 c-2.104,0.232-4.048-1.067-4.632-3.084c-0.25-0.863-0.175-1.747-0.068-2.625c0.08-0.653,0.321-1.268,0.632-1.848 c0.057-0.106,0.057-0.184-0.01-0.285c-0.561-0.845-0.779-1.777-0.7-2.784C3.43,8.035,3.56,7.52,3.805,7.038 C4.52,5.626,6.09,4.427,8.193,4.626c1.849,0.175,3.562,1.77,3.83,3.564c0.013,0.09,0.039,0.178,0.068,0.311 c0.044-0.241,0.076-0.439,0.118-0.636c0.344-1.63,1.94-3.335,4.201-3.357c2.292-0.021,3.99,1.776,4.31,3.446 c0.17,0.888,0.089,1.776-0.103,2.663c-0.112,0.517-0.31,1.008-0.524,1.492C20.034,12.245,20.043,12.345,20.125,12.473z"
+                  /></svg
+                ><span class="text-sm font-medium whitespace-nowrap"
+                  >XAMPP</span
+                >
+              </div>
+              <div
+                tabindex="0"
+                class="group relative h-20 w-44 shrink-0 flex items-center justify-center gap-3 px-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+              >
+                <svg
+                  class="w-8 h-8 shrink-0"
+                  role="img"
+                  aria-label="Canva"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 128 128"
+                >
+                  <g fill="#00c4cc">
+                    <path
+                      d="M59.39.152c-.484.051-1.995.23-3.328.387-5.374.613-11.468 2.227-16.816 4.48C19.891 13.106 5.324 30.849 1.305 51.2.359 56.04.129 58.418.129 64c0 7.195.715 12.16 2.61 18.434 6.195 20.53 22.323 36.632 42.906 42.851 6.195 1.871 11.187 2.586 18.355 2.586 7.195 0 12.16-.715 18.434-2.61 20.53-6.195 36.632-22.323 42.851-42.906 1.871-6.195 2.586-11.187 2.586-18.355 0-3.047-.152-6.527-.332-7.809-2.074-14.796-8.168-27.238-18.328-37.402C99.07 8.703 86.68 2.586 72.19.512c-1.996-.282-11.238-.54-12.8-.36zm-20.863 40.32c1.36.41 1.996.794 2.918 1.715 1.793 1.82 2.203 2.817 2.203 5.555 0 2.051-.078 2.434-.691 3.508-1.18 1.996-3.918 3.84-5.812 3.89-1.333.028-1.278-.562.18-2.097 1.945-2.023 2.226-2.79 2.226-5.813-.024-2.917-.383-3.914-1.739-4.734-1.128-.691-2.355-.64-4.148.203-4.66 2.23-9.703 9.653-11.672 17.258-2.613 10.137 2.02 18.25 9.649 16.867 2.226-.41 6.425-2.558 8.246-4.25 1.508-1.379 1.508-1.406 1.66-3.12.336-3.587 2.867-7.169 6.25-8.833 1.558-.77 1.945-.844 4.043-.844 1.996 0 2.457.102 3.43.637 3.097 1.77 2.457 5.89-.895 5.89-1.945 0-2.945-1-1.535-1.534 1.383-.512.867-2.434-.742-2.868-1.895-.488-4.047.793-5.403 3.25-1.64 2.97-1.715 6.504-.156 8.114 1.512 1.613 3.406.336 4.867-3.329.766-1.867 1.867-2.867 3.149-2.867 1.125 0 1.332.692.843 2.793-.718 3.25-.23 4.094 1.793 3.098.664-.309 1.766-1.023 2.43-1.535l1.254-1 .848-4.43c.922-4.965 1.277-5.633 3.172-5.988 1.82-.336 2.23.562 1.562 3.402l-.36 1.59 1.333-1.36c3.148-3.226 7.015-4.812 8.347-3.48.715.715.637 1.613-.386 4.785-.485 1.512-1.153 3.895-1.457 5.25-.461 2.047-.489 2.535-.23 2.868.82.972 3.327-.028 5.554-2.204l1.305-1.277.156-2.844c.152-3.277.457-4.453 1.328-5.504.82-.972 2.305-1.687 3.098-1.484.793.207.793.973.078 3.227-1 3.097-.895 10.238.129 10.238.41 0 2.507-2.2 3.84-4.043l.996-1.36-.793-.816c-1.383-1.46-1.715-2.406-1.715-4.789 0-1.738.129-2.379.562-3.227.719-1.328 1.844-2.3 3.176-2.687 1.406-.434 3.148.281 3.863 1.562.719 1.305.54 4.223-.383 6.223l-.664 1.457h.895c1.23 0 1.715-.305 3.918-2.379 1.152-1.101 2.484-2.05 3.48-2.511 3.918-1.84 8.528-.895 9.293 1.921.64 2.254-.765 3.84-3.226 3.66-1.766-.128-2.098-.59-1.074-1.456 1.843-1.54 0-3.508-2.637-2.793-1.434.386-3.047 1.996-3.89 3.867-1.692 3.738-.794 8.14 1.636 8.14.973 0 2.691-1.921 3.355-3.789.793-2.152 2.457-3.507 3.711-3.02.692.255.743.946.309 3.122-.488 2.383-.563 4.61-.18 5.633.153.382.614 1.101 1.051 1.586.816.921.844 1.254.152 1.691-.332.23-.77.129-1.843-.46-1.485-.77-2.766-2.153-3.227-3.458l-.281-.766-1.024.766c-.59.41-1.511.871-2.047 1.023-2.125.563-4.738-.894-5.964-3.351-.489-.95-.641-3.738-.282-4.813.204-.59.204-.59-.617-.18-.433.231-1.355.485-2.07.563-1.18.13-1.36.258-2.535 1.742-1.664 2.07-4.61 4.864-5.813 5.454-2.558 1.277-3.402.918-4.07-1.72l-.461-1.765-1.102.973c-1.406 1.23-4.222 2.715-5.836 3.074-1.535.332-3.175-.156-3.84-1.18-.995-1.535-.663-4.785.922-9.164 1.176-3.25.333-3.3-2.636-.203-2.203 2.328-3.149 3.992-3.762 6.578-.64 2.688-1.41 3.66-3.148 4.07-1.051.231-1.54-.41-1.332-1.816l.152-1.129-.973.668c-1.383.946-3.125 1.817-4.328 2.149-1.203.332-2.789-.024-3.172-.692-.691-1.175-.691-1.175-1.765-.332-2.332 1.895-5.66 1.356-7.348-1.152l-.54-.793-1.687 1.562c-4.867 4.454-10.957 6.45-15.464 5.067-5.735-1.738-8.907-6.656-8.856-13.746.024-7.117 3.172-14.617 8.473-20.172 2.996-3.125 5.812-4.969 8.68-5.66 2.07-.512 3.328-.485 5.296.129zm0 0"
+                    />
+                    <path
+                      d="M90.418 58.676c-.563.562-.356 2.816.36 4.25.359.742.742 1.332.87 1.332.102 0 .332-.59.512-1.309.64-2.66-.512-5.504-1.742-4.273zm0 0"
+                    />
+                  </g>
+                </svg>
+                <span class="text-sm font-medium whitespace-nowrap">Canva</span>
+              </div>
+              <div
+                tabindex="0"
+                class="group relative h-20 w-44 shrink-0 flex items-center justify-center gap-3 px-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-8 h-8 shrink-0"
+                  fill="currentColor"
+                  style="color: #3ddc84"
+                  role="img"
+                  aria-label="Android Studio"
+                >
+                  <path
+                    d="M19.2693 10.3368c-.3321 0-.6026.2705-.6026.6031v9.8324h-1.7379l-3.3355-6.9396c.476-.5387.6797-1.286.5243-2.0009a2.2862 2.2862 0 0 0-1.2893-1.6248v-.8124c.0121-.2871-.1426-.5787-.4043-.7407-.1391-.0825-.2884-.1234-.4402-.1234a.8478.8478 0 0 0-.4318.1182c-.2701.1671-.4248.4587-.4123.7662l-.0003.721c-1.0149.3668-1.6619 1.4153-1.4867 2.5197a2.282 2.282 0 0 0 .5916 1.2103l-3.2096 6.9064H4.0928c-1.0949-.007-1.9797-.8948-1.9832-1.9896V5.016c-.0055 1.1024.8836 2.0006 1.9859 2.0062a2.024 2.024 0 0 0 .1326-.0037h14.7453s2.5343-.2189 2.8619 1.5392c-.2491.0287-.4449.2321-.4449.4889 0 .7115-.5791 1.2901-1.3028 1.2901h-.8183zM17.222 22.5366c.2347.4837.0329 1.066-.4507 1.3007-.1296.0629-.2666.0895-.4018.0927a.9738.9738 0 0 1-.3194-.0455c-.024-.0078-.046-.0209-.0694-.0305a.9701.9701 0 0 1-.2277-.1321c-.0247-.0192-.0495-.038-.0724-.0598-.0825-.0783-.1574-.1672-.21-.2757l-1.2554-2.6143-1.5585-3.2452a.7725.7725 0 0 0-.6995-.4443h-.0024a.792.792 0 0 0-.7083.4443l-1.5109 3.2452-1.2321 2.6464a.9722.9722 0 0 1-.7985.5795c-.0626.0053-.1238-.0024-.185-.0087-.0344-.0036-.069-.0053-.1025-.0124-.0489-.0103-.0954-.0278-.142-.0452-.0301-.0113-.0613-.0197-.0901-.0339-.0496-.0244-.0948-.0565-.1397-.0889-.0217-.0156-.0457-.0275-.0662-.045a.9862.9862 0 0 1-.1695-.1844.9788.9788 0 0 1-.0708-.9852l.8469-1.8223 3.2676-7.0314a1.7964 1.7964 0 0 1-.7072-1.1637c-.1555-.9799.5129-1.9003 1.4928-2.0559V9.3946a.3542.3542 0 0 1 .1674-.3155.3468.3468 0 0 1 .3541 0 .354.354 0 0 1 .1674.3155v1.159l.0129.0064a1.8028 1.8028 0 0 1 1.2878 1.378 1.7835 1.7835 0 0 1-.6439 1.7836l3.3889 7.0507.8481 1.7643zM12.9841 12.306c.0042-.6081-.4854-1.1044-1.0935-1.1085a1.1204 1.1204 0 0 0-.7856.3219 1.101 1.101 0 0 0-.323.7716c-.0042.6081.4854 1.1044 1.0935 1.1085h.0077c.6046 0 1.0967-.488 1.1009-1.0935zm-1.027 5.2768c-.1119.0005-.2121.0632-.2571.1553l-1.4127 3.0342h3.3733l-1.4564-3.0328a.274.274 0 0 0-.2471-.1567zm8.1432-6.7459l-.0129-.0001h-.8177a.103.103 0 0 0-.103.103v12.9103a.103.103 0 0 0 .0966.103h.8435c.9861-.0035 1.7836-.804 1.7836-1.79V9.0468c0 .9887-.8014 1.7901-1.7901 1.7901zM2.6098 5.0161v.019c.0039.816.6719 1.483 1.4874 1.4869a12.061 12.061 0 0 1 .1309-.0034h1.1286c.1972-1.315.7607-2.525 1.638-3.4859H4.0993c-.9266.0031-1.6971.6401-1.9191 1.4975.2417.0355.4296.235.4296.4859zm6.3381-2.8977L7.9112.3284a.219.219 0 0 1 0-.2189A.2384.2384 0 0 1 8.098 0a.219.219 0 0 1 .1867.1094l1.0496 1.8158a6.4907 6.4907 0 0 1 5.3186 0L15.696.1094a.2189.2189 0 0 1 .3734.2189l-1.0302 1.79c1.6671.9125 2.7974 2.5439 3.0975 4.4018l-12.286-.0014c.3004-1.8572 1.4305-3.488 3.0972-4.4003zm5.3774 2.6202a.515.515 0 0 0 .5271.5028.515.515 0 0 0 .5151-.5151.5213.5213 0 0 0-.8885-.367.5151.5151 0 0 0-.1537.3793zm-5.7178-.0067a.5151.5151 0 0 0 .5207.5095.5086.5086 0 0 0 .367-.1481.5215.5215 0 1 0-.734-.7341.515.515 0 0 0-.1537.3727z"
+                  /></svg
+                ><span class="text-sm font-medium whitespace-nowrap"
+                  >Android Studio</span
+                >
+              </div>
+              <div
+                tabindex="0"
+                class="group relative h-20 w-44 shrink-0 flex items-center justify-center gap-3 px-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:shadow-lg focus-visible:outline outline-2 outline-accent transition"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-8 h-8 shrink-0"
+                  fill="currentColor"
+                  style="color: #007acc"
+                  role="img"
+                  aria-label="VS Code"
+                >
+                  <path
+                    d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"
+                  /></svg
+                ><span class="text-sm font-medium whitespace-nowrap"
+                  >VS Code</span
+                >
+              </div>
+            </div>
+            <div class="marquee space-y-4" id="toolsMarquee"></div>
+          </div>
+          <div
+            class="reveal mt-16 p-8 md:p-10 rounded-3xl bg-accent-soft dark:bg-stone-900 border border-transparent dark:border-stone-800"
+          >
+            <h3 class="font-serif text-2xl mb-6">Soft Skills</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+              <div class="flex gap-4">
+                <i
+                  data-lucide="users"
+                  class="w-7 h-7 shrink-0 text-accent dark:text-accent-light"
+                ></i>
+                <div>
+                  <h4 class="font-serif text-xl">Kerja tim</h4>
+                  <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+                    Tim 4 orang di Tugas Kelompok Perkuliahan dengan pembagian peran dan tanggung jawab.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <i
+                  data-lucide="messages-square"
+                  class="w-7 h-7 shrink-0 text-accent dark:text-accent-light"
+                ></i>
+                <div>
+                  <h4 class="font-serif text-xl">Komunikasi</h4>
+                  <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+                    Presentasi, dokumentasi, dan diskusi langsung.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <i
+                  data-lucide="sprout"
+                  class="w-7 h-7 shrink-0 text-accent dark:text-accent-light"
+                ></i>
+                <div>
+                  <h4 class="font-serif text-xl">Mau belajar hal baru</h4>
+                  <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+                    React dan Ionic sedang saya dalami sekarang.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KONTAK ================= -->
+      <section
+        id="kontak"
+        class="py-24 bg-accent dark:bg-stone-900 text-white text-center"
+      >
+        <div class="reveal max-w-2xl mx-auto px-6">
+          <h2 class="font-serif text-4xl md:text-5xl">Let's Connect</h2>
+          <p class="mt-4 mb-8 opacity-85 min-h-[1.5em]">
+            Sedang mencari peserta magang di bidang web atau mobile? Atau punya
+            proyek yang ingin dibahas? Kabari saya lewat email.
+          </p>
+          <a
+            href="mailto:najwaekap042@gmail.com"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-accent font-medium hover:-translate-y-0.5 transition"
+            ><i data-lucide="send" class="w-4 h-4"></i> Send Email</a
+          >
+          <div class="mt-10 flex justify-center gap-6">
+            <a
+              href="https://www.linkedin.com/in/najwa-eka-putriningsih-73911a389/"
+              target="_blank"
+              rel="noopener"
+              class="w-11 h-11 grid place-items-center rounded-full border border-white/30 hover:bg-white/10"
+              aria-label="LinkedIn"
+              ><i data-lucide="linkedin" class="w-5 h-5"></i
+            ></a>
+            <a
+              href="https://github.com/najwaekaputriningsih"
+              target="_blank"
+              rel="noopener"
+              class="w-11 h-11 grid place-items-center rounded-full border border-white/30 hover:bg-white/10"
+              aria-label="GitHub"
+              ><i data-lucide="github" class="w-5 h-5"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/nakaaethdrixs_?evlk=NWppdThsaWh6aXlp"
+              target="_blank"
+              rel="noopener"
+              class="w-11 h-11 grid place-items-center rounded-full border border-white/30 hover:bg-white/10"
+              aria-label="Instagram"
+              ><i data-lucide="instagram" class="w-5 h-5"></i
+            ></a>
+            <a
+              href="https://wa.me/6288220175700"
+              target="_blank"
+              rel="noopener"
+              class="w-11 h-11 grid place-items-center rounded-full border border-white/30 hover:bg-white/10"
+              aria-label="WhatsApp"
+              ><i data-lucide="phone" class="w-5 h-5"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="py-8 text-center text-sm text-stone-500 border-t border-stone-200 dark:border-stone-800"
+    >
+      © <span id="year"></span> Najwa Eka Putriningsih
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
